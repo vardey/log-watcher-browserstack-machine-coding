@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Log Viewer</title>
+  <style>
+    pre {
+      white-space: pre-wrap;
+      height: 80vh;
+      overflow-y: scroll;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <pre id="log"></pre>
+
+  <script>
+    const logContainer = document.getElementById("log");
+    const ws = new WebSocket("ws://localhost:3000");
+
+    ws.onmessage = event => {
+      const lines = event.data.split("\n").filter(Boolean);
+      console.log(event.data);
+      // const lines = event.data.split("\n")
+      lines.forEach(line => {
+        logContainer.textContent += line + "\n";
+      });
+
+      // Auto-scroll to bottom
+      logContainer.scrollTop = logContainer.scrollHeight;
+    };
+  </script>
+</body>
+</html>
